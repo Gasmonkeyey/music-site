@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>История группы</h2>
+<div class="history-content">
+    {{ history.content | safe }}
+</div>
+{% if history.updated_at %}
+    <p><small>📅 Обновлено: {{ history.updated_at }}</small></p>
+{% endif %}
+{% endblock %}

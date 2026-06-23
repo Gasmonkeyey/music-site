@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Афиша</h2>
+<div class="poster-list">
+    {% for event in events %}
+    <div class="event">
+        <h3>{{ event.title }}</h3>
+        <p><strong>Город:</strong> {{ event.city }}</p>
+        <p><strong>Место:</strong> {{ event.venue }}</p>
+        <p><strong>Дата:</strong> {{ event.date }} в {{ event.time }}</p>
+        {% if event.ticket_link and event.ticket_link != '#' %}
+            <a href="{{ event.ticket_link }}" target="_blank">🎫 Купить билет</a>
+        {% endif %}
+        <p>{{ event.description }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

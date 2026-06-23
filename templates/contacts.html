@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Контакты</h2>
+<ul>
+    <li><strong>📧 Email:</strong> {{ contacts.email }}</li>
+    <li><strong>📞 Телефон:</strong> {{ contacts.phone }}</li>
+    <li><strong>📍 Адрес:</strong> {{ contacts.address }}</li>
+    <li><strong>🌐 Соцсети:</strong> {{ contacts.social_links }}</li>
+    <li><strong>🎤 Организация выступлений:</strong> {{ contacts.booking_info }}</li>
+</ul>
+{% endblock %}

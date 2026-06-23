@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Аудиоархив</h2>
+<table>
+    <tr>
+        <th>Название</th>
+        <th>Альбом</th>
+        <th>Длительность</th>
+        <th>Год</th>
+        <th>Слушать</th>
+    </tr>
+    {% for track in tracks %}
+    <tr>
+        <td>{{ track.title }}</td>
+        <td>{{ track.album }}</td>
+        <td>{{ track.duration }}</td>
+        <td>{{ track.release_year }}</td>
+        <td>
+            <audio controls src="{{ track.file_path }}">
+                Ваш браузер не поддерживает аудио
+            </audio>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
